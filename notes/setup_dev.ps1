@@ -39,7 +39,7 @@ $downloads = @(
     @{ Name = "MongoDB Server"; Url = $mongoURL;   Dest = $mongoPath },
     @{ Name = "MongoDB Shell";  Url = $mongoshURL; Dest = $mongoshPath }
 )
-
+$ProgressPreference = 'SilentlyContinue'
 foreach ($item in $downloads) {
     Write-Host "Downloading $($item.Name)..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri $item.Url -OutFile $item.Dest
