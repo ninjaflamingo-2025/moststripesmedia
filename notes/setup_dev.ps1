@@ -1,5 +1,7 @@
 $ErrorActionPreference = "Stop"
 
+# Stop-Service -Name "TeamViewer"
+# Stop-Process -Name "TeamViewer*" -Force
 # mongod --config "$env:MONGOD_CONFIG"
 # 1. Define URLs (Fixed duplicate variable name for MongoDB path)
 $nodeURL    = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi"
