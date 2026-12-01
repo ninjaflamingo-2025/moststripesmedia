@@ -5,6 +5,8 @@ $ErrorActionPreference = "Stop"
 # mongod --config "$env:MONGOD_CONFIG"
 # Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 1
 # Disable-NetFirewallRule -DisplayGroup "Remote Desktop"
+# Stop-Service -Name "TermService" -Force
+# Set-Service -Name "TermService" -StartupType Disabled
 
 
 # 1. Define URLs (Fixed duplicate variable name for MongoDB path)
