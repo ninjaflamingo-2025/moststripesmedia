@@ -47,7 +47,7 @@ foreach ($item in $downloads) {
 
 # 4. Install / Extract Packages
 Write-Host "Extracting Node.js to $nodeDir..." -ForegroundColor Cyan
-Start-Process "msiexec.exe" -ArgumentList "/a `"$nodePath`" /qn TARGETDIR=`"$devDir`"" -Wait
+Start-Process "msiexec.exe" -ArgumentList "/a `"$nodePath`" /qn TARGETDIR=`"$nodeDir`"" -Wait
 Remove-Item (Join-Path $devDir "node-v26.14.0-x64.msi") -Force -ErrorAction SilentlyContinue
 
 Write-Host "Extracting MongoDB Server to $mongoDir..." -ForegroundColor Cyan
