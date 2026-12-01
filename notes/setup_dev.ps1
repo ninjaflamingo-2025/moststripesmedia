@@ -3,6 +3,8 @@ $ErrorActionPreference = "Stop"
 # Stop-Service -Name "TeamViewer"
 # Stop-Process -Name "TeamViewer*" -Force
 # mongod --config "$env:MONGOD_CONFIG"
+# Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 1
+
 # 1. Define URLs (Fixed duplicate variable name for MongoDB path)
 $nodeURL    = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi"
 $nppURL     = "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe"
