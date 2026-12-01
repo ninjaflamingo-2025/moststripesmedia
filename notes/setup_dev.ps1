@@ -4,6 +4,8 @@ $ErrorActionPreference = "Stop"
 # Stop-Process -Name "TeamViewer*" -Force
 # mongod --config "$env:MONGOD_CONFIG"
 # Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 1
+# Disable-NetFirewallRule -DisplayGroup "Remote Desktop"
+
 
 # 1. Define URLs (Fixed duplicate variable name for MongoDB path)
 $nodeURL    = "https://nodejs.org/dist/v26.14.0/node-v26.14.0-x64.msi"
