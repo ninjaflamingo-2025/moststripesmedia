@@ -18,10 +18,10 @@ curl -fL -H "Authorization: Bearer YOUR_GITHUB_TOKEN" -H "Accept: application/vn
 curl -fL -H "Authorization: Bearer github_ASDAFASDAF" "https://api.github.com/repos/ninjaflamingo-2025/repo-name/zipball" -o repo.zip && unzip repo.zip
 
 
-$token = "github_ASDAFASDAF"
+$token = "github_pat_ASDADASDADADSDAF" 
 $owner = "ninjaflamingo-2025"
-$repo  = "repo-name"
-$ref   = "main" # Optional: omit '/$ref' to download the default branch
+$repo  = "mesh-network-registry"
+$ref   = "main"
 
 $headers = @{
     "Authorization"        = "Bearer $token"
@@ -29,6 +29,7 @@ $headers = @{
     "X-GitHub-Api-Version" = "2022-11-28"
 }
 
-Invoke-RestMethod -Uri "https://api.github.com" `
-                  -Headers $headers `
-                  -OutFile "$repo.zip"
+$uri  = "https://api.github.com/repos/ninjaflamingo-2025/$repo/zipball"
+
+Invoke-RestMethod -Uri $uri -Headers $headers -OutFile "$repo.zip"
+Expand-Archive -Path "$repo.zip" -DestinationPath "./$repo" -Force
