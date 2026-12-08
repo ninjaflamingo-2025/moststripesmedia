@@ -1,3 +1,20 @@
+## Download & Extract Repository
+
+Replace `YOUR_GITHUB_TOKEN` with a valid Personal Access Token (`Contents: Read-only`), then copy and paste the command for your operating system.
+
+### Linux / macOS (Bash)
+```bash
+curl -fL -H "Authorization: Bearer YOUR_GITHUB_TOKEN" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" "https://github.com" -o repo.zip && unzip repo.zip && rm repo.zip
+```
+
+### Windows (PowerShell)
+```powershell
+\(token = "YOUR_GITHUB_TOKEN"; \)owner = "ninjaflamingo-2025"; repo = "repo-name"; headers = @{ "Authorization" = "Bearer token"; "Accept" = "application/vnd.github+json"; "X-GitHub-Api-Version" = "2022-11-28" ; Invoke-RestMethod -Uri "https://github.com" -Headers headers -OutFile "repo.zip"; Expand-Archive -Path "repo.zip" -DestinationPath "./repo" -Force; Remove-Item "repo.zip"
+```
+
+
+
+
 curl -fL -H "Authorization: Bearer github_ASDAFASDAF" "https://api.github.com/repos/ninjaflamingo-2025/repo-name/zipball" -o repo.zip && unzip repo.zip
 
 
