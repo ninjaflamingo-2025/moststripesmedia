@@ -12,7 +12,6 @@ $headers = @{
     "X-GitHub-Api-Version" = "2022-11-28"
 }
 
-# Use -OutFile to save the binary zip stream directly to disk
 Invoke-RestMethod -Uri "https://api.github.com" `
                   -Headers $headers `
                   -OutFile "$repo.zip"
