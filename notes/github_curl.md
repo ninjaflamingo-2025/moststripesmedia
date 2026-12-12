@@ -30,7 +30,25 @@ $uri  = "https://api.github.com/repos/ninjaflamingo-2025/$repo/zipball"
 Invoke-RestMethod -Uri $uri -Headers $headers -OutFile "$repo.zip"
 Expand-Archive -Path "$repo.zip" -DestinationPath "./$repo" -Force
 
+```powershell
+\$token = "TOKEN"
+\$owner = "ninjaflamingo-2025"
+\$repo  = "mesh-network-registry"
+\$ref   = "main"
 
+\$headers = @{
+    "Authorization"        = "Bearer \$token"
+    "Accept"               = "application/vnd.github+json"
+    "X-GitHub-Api-Version" = "2022-11-28"
+}
+
+uri = "https://github.com"
+
+Invoke-RestMethod -Uri \$uri -Headers headers -OutFile "repo.zip"
+New-Item -ItemType Directory -Path "./\$repo" -Force | Out-Null
+tar.exe -xf "repo.zip" -C "./repo" --strip-components=1
+Remove-Item "\$repo.zip" -Force
+```
 
 
 ```powershell
