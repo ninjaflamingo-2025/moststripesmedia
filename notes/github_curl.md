@@ -34,7 +34,7 @@ Expand-Archive -Path "$repo.zip" -DestinationPath "./$repo" -Force
 
 
 ```powershell
-$token = "github_pat_ASDADASDADADSDAF" 
+$token = "github_pat_TOKEN" 
 $owner = "ninjaflamingo-2025"
 $repo  = "mesh-network-registry"
 $ref   = "main"
@@ -48,5 +48,8 @@ $headers = @{
 $uri = "https://api.github.com/repos/$owner/$repo/zipball"
 
 Invoke-RestMethod -Uri $uri -Headers $headers -OutFile "$repo.zip"
-Expand-Archive -Path "$repo.zip" -DestinationPath "./$repo" -Force
+# Create target folder and extract directly while stripping the top-level GitHub folder
+New-Item -ItemType Directory -Path "./$repo" -Force | Out-Null
+tar.exe -xf "$repo.zip" -C "./$repo" --strip-components=1
+Remove-Item "$repo.zip" -Force
 ```
